@@ -1,0 +1,41 @@
+{
+  "to": "Alex",
+  "from": "Sam",
+  "letter": "I've liked you for a while now, and I kept waiting for the right moment to say it.\nYou make boring days feel like inside jokes.\nI'd love to take you out properly, just the two of us, with food that is not from a vending machine.",
+  "ask": "Will you go out with me?",
+  "yes": "Plot twist: you just made my whole year.",
+  "no": "Thank you for playing, and for being honest. I will be fine. I have snacks.",
+  "pairs": ["Pizza", "Movies", "Beach"],
+  "questions": [
+    {
+      "type": "choice",
+      "q": "What am I doing right now?",
+      "right": -1,
+      "options": [
+        { "t": "Staring at the screen, pretending to be calm.", "r": "Correct. The calm part is not working." },
+        { "t": "Refreshing the chat every four seconds.", "r": "Correct. My thumb needs a vacation." },
+        { "t": "Rehearsing in the bathroom mirror.", "r": "Correct. It was a long rehearsal." }
+      ]
+    },
+    {
+      "type": "choice",
+      "q": "One of these is 100% true about me. Which one?",
+      "right": 0,
+      "options": [
+        { "t": "I rehearsed this confession in the mirror for three days.", "r": "Correct. You did your research." },
+        { "t": "I own a pet dragon.", "r": "Wrong. No dragon. The mirror was real." },
+        { "t": "I'm a retired secret agent.", "r": "Wrong. Not even close." }
+      ]
+    },
+    {
+      "type": "scale",
+      "q": "Be honest: how much do you like me right now?",
+      "low": "Not at all",
+      "high": "A lot"
+    },
+    {
+      "type": "text",
+      "q": "What's your dream first date?"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1424">
+<meta name="robots" content="noindex">
+<title>Kilig Quest Maker</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section class="screen" id="editor">
+    <p class="eyebrow">For the sender</p>
+    <h1>Kilig Quest Maker</h1>
+    <p class="lead">Write your message and your own questions. When you are done you get a link. This page is only for you; the person you send it to never sees it.</p>
+
+    <form id="makeForm" novalidate>
+      <div class="row">
+        <label for="mTo">Their name
+          <input id="mTo" maxlength="30" placeholder="Their first name" autocomplete="off">
+        </label>
+        <label for="mFrom">Your name
+          <input id="mFrom" maxlength="30" placeholder="Your first name" autocomplete="off">
+        </label>
+      </div>
+      <label for="mLetter">Your love letter
+        <textarea id="mLetter" maxlength="700"></textarea>
+      </label>
+
+      <fieldset>
+        <legend>Your questions</legend>
+        <p class="fine">Pick a type for each one. Type {from} or {to} to drop in the names. Up to 8 questions.</p>
+        <div id="qList" class="stack"></div>
+        <button class="btn btn-ghost" id="addQ" type="button">Add a question</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Memory match words</legend>
+        <p class="fine">Two to four short words (inside jokes, favorite things). They become pairs in the memory game. Leave all empty to skip the level.</p>
+        <div class="row">
+          <label for="mP0">Word 1<input id="mP0" maxlength="16" autocomplete="off"></label>
+          <label for="mP1">Word 2<input id="mP1" maxlength="16" autocomplete="off"></label>
+          <label for="mP2">Word 3<input id="mP2" maxlength="16" autocomplete="off"></label>
+          <label for="mP3">Word 4<input id="mP3" maxlength="16" autocomplete="off"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>The big moment</legend>
+        <label for="mAsk">The big question
+          <input id="mAsk" maxlength="80">
+        </label>
+        <label for="mYes">What they see if they say Yes
+          <input id="mYes" maxlength="160">
+        </label>
+        <label for="mNo">What they see if they say No
+          <input id="mNo" maxlength="160">
+        </label>
+      </fieldset>
+
+      <p class="err" id="makeErr" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Make my link</button>
+    </form>
+  </section>
+
+  <section class="screen" id="out" hidden>
+    <p class="eyebrow">Ready to send</p>
+    <h1>Your game is ready</h1>
+
+    <h2 style="font-size:1.2rem">Send this link</h2>
+    <p class="lead">It carries your message and questions inside it, so it works right away and nothing is stored anywhere. It is longer than the plain site address.</p>
+    <textarea id="linkBox" class="codebox" readonly aria-label="Game link"></textarea>
+    <div class="actions">
+      <button class="btn btn-primary" id="copyLink" type="button">Copy link</button>
+      <button class="btn btn-ghost" id="shareLink" type="button" hidden>Share</button>
+      <a class="btn btn-ghost" id="openLink" href="#" target="_blank" rel="noopener">Try it yourself</a>
+    </div>
+
+    <details>
+      <summary>Want the short link instead?</summary>
+      <ol>
+        <li>Copy the file text below.</li>
+        <li>In your GitHub repository, open <b>confession.json</b>, tap the pencil, select everything and paste.</li>
+        <li>Tap Commit changes. After a minute, your short link (<span class="mono" id="shortUrl"></span>) plays this game.</li>
+      </ol>
+      <p class="fine" style="margin-top:10px">Heads up: on a free GitHub account the site is public, so anyone who finds the repository can read confession.json. Use the long link above for anything private.</p>
+      <textarea id="jsonBox" class="codebox" readonly aria-label="confession.json text" style="margin-top:10px"></textarea>
+      <button class="btn btn-ghost" id="copyJson" type="button" style="margin-top:10px">Copy file text</button>
+    </details>
+
+    <p class="fine">When they finish, they send you a reply link. Tap it and your report opens.</p>
+    <div class="actions">
+      <button class="btn btn-ghost" id="backEdit" type="button">Edit more</button>
+    </div>
+  </section>
+</div>
+<script src="codec.js"></script>
+<script src="make.js"></script>
+</body>
+</html>

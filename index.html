@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1424">
+<meta name="description" content="A small game that ends in a confession.">
+<title>Kilig Quest</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="loading" class="screen">
+    <p class="lead">Loading&hellip;</p>
+  </section>
+
+  <section id="oops" class="screen" hidden>
+    <p class="eyebrow">Hmm</p>
+    <h1>This link didn't open</h1>
+    <p class="lead" id="oopsText"></p>
+  </section>
+
+  <section id="welcome" class="screen" hidden>
+    <p class="eyebrow">You have a message</p>
+    <h1 id="wTitle"></h1>
+    <p class="lead">Six short levels, about four minutes. Tap, laugh a little, and answer honestly at the end.</p>
+    <button class="btn btn-primary" id="wStart" type="button">Start the game</button>
+    <p class="fine">Sound is on. You can turn it off inside the game. Nothing is uploaded; your answers only leave this phone if you choose to send them.</p>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <div class="topbar">
+      <span class="lvl" id="lvlName">Level 1</span>
+      <div class="bar" aria-hidden="true"><i id="kfill"></i></div>
+      <button class="btn btn-ghost btn-small" id="snd" type="button" aria-pressed="true">Sound on</button>
+      <button class="btn btn-ghost btn-small" id="skip" type="button">Skip</button>
+    </div>
+
+    <div id="lv-lanterns" class="lv lv-fill" hidden>
+      <div class="lvhead"><h2>Catch the lanterns</h2><span class="count" id="c1">0 / 8</span></div>
+      <p class="hint" id="hint1" aria-live="polite"></p>
+      <div class="field" id="field"><canvas id="cv"></canvas></div>
+    </div>
+
+    <div id="lv-quiz" class="lv" hidden>
+      <div class="lvhead"><h2>Questions</h2><span class="count" id="qNum"></span></div>
+      <div class="qbox" id="qBox"></div>
+    </div>
+
+    <div id="lv-match" class="lv" hidden>
+      <div class="lvhead"><h2>Match the pairs</h2><span class="count" id="mMoves">Moves: 0</span></div>
+      <p class="hint" id="mHint" aria-live="polite"></p>
+      <div class="mgrid" id="mGrid"></div>
+    </div>
+
+    <div id="lv-timing" class="lv" hidden>
+      <div class="lvhead"><h2>Perfect timing</h2><span class="count" id="rnd"></span></div>
+      <p class="hint">Stop the heart inside the glowing zone. Timing matters when asking people out, too.</p>
+      <div class="track"><div class="zone"></div><div class="knob" id="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg></div></div>
+      <button class="btn btn-primary" id="stopBtn" type="button">Stop</button>
+      <p class="fb" id="tFb" aria-live="polite"></p>
+    </div>
+
+    <div id="lv-scratch" class="lv" hidden>
+      <div class="lvhead"><h2>Scratch to open</h2></div>
+      <p class="hint">A letter is hiding under the foil. Use your finger.</p>
+      <div class="scratchWrap" id="sWrap">
+        <div class="letter">
+          <p class="to" id="sTo"></p>
+          <div class="msg" id="sMsg"></div>
+          <p class="sign" id="sSign"></p>
+        </div>
+        <canvas id="sCv"></canvas>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="revealAll" type="button">Reveal all</button>
+        <button class="btn btn-primary" id="s4Next" type="button" hidden>Final level</button>
+      </div>
+    </div>
+
+    <div id="lv-ask" class="lv" hidden>
+      <div class="lvhead"><h2>The question</h2></div>
+      <div id="askBlock">
+        <h2 class="ask" id="ask2"></h2>
+        <div class="choices" id="choices">
+          <button class="btn btn-primary" id="yes" type="button">Yes</button>
+          <button class="btn btn-ghost" id="no" type="button">No</button>
+        </div>
+      </div>
+      <div class="result" id="r5" hidden>
+        <h2 id="r5Title"></h2>
+        <p id="r5Text"></p>
+        <button class="btn btn-primary" id="toDone" type="button">Send my answer</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="done" class="screen" hidden>
+    <p class="eyebrow">Quest complete</p>
+    <h1>Send your answer</h1>
+    <div class="stats" id="doneStats"></div>
+    <label for="note">Say something back (optional)
+      <textarea id="note" maxlength="200" placeholder="Anything you want them to read first."></textarea>
+    </label>
+    <button class="btn btn-primary" id="mkReply" type="button">Create my reply</button>
+    <div id="replyOut" class="stack" hidden>
+      <p class="lead" id="replyLead"></p>
+      <textarea id="replyTxt" class="codebox" readonly aria-label="Reply link"></textarea>
+      <div class="actions">
+        <button class="btn btn-primary" id="shareReply" type="button">Share</button>
+        <button class="btn btn-ghost" id="copyReply" type="button">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="report" class="screen" hidden>
+    <p class="eyebrow">Reply received</p>
+    <h1 id="rVerdict"></h1>
+    <p class="lead" id="rSub"></p>
+    <div class="stats" id="rStats"></div>
+    <div class="note" id="rNote" hidden>
+      <p class="eyebrow" style="margin-bottom:6px">Their note</p>
+      <p id="rNoteTxt"></p>
+    </div>
+    <h2 id="rAnsHead" style="font-size:1.2rem" hidden>Their answers</h2>
+    <div class="answers" id="rAns"></div>
+    <ul class="jokes" id="rJokes"></ul>
+  </section>
+
+</div>
+<canvas id="fx" hidden aria-hidden="true"></canvas>
+<script src="codec.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
